@@ -170,7 +170,7 @@ code=-1: token无效; code=-3: 内部错误
 |---|---|---|---|---|
 | token |  | 登录时获取的token | string | true |
 | source_id |  | 消息源的ID | string | true |
-| from |  | 请求最近的第from条开始（最近一条为from0） | number | true |
+| latest_id |  | 本地已获得的时间最远的message的id | string | true |
 | num |  | 请求的条数 | number | true |
 
 
@@ -187,7 +187,7 @@ code=-1: token无效; code=-3: 内部错误
     ]
 }
 ```
-code=-1: token无效; code=-3: 内部错误
+code=-1: token无效; code=-2: 消息源不存在; code=-3: 内部错误
 
 #### Sample
 ```json
@@ -198,6 +198,48 @@ code=-1: token无效; code=-3: 内部错误
         "brief": "hahahahaa",
         "msg_id": "elkwlker",
         "timestamp": "1516023449"}
+    ]
+}
+```
+
+
+## get message detail
+### Request
+**GET** `/GetMessageDetail`
+
+#### Parameters
+| Parameter | Value | Description | DataType | Required |
+|---|---|---|---|---|
+| token |  | 登录时获取的token | string | true |
+| msg_id |  | 消息的ID | string | true |
+
+
+### Response
+#### Description
+```json
+{
+    "code": 0,
+    "msg": "提示信息",
+    "data": [{
+        "title": "haha",
+        "msg_id": "sdkfshdklf",
+        "detail": "sdlkfjwlekrjlkwejrlksjdflkjs"
+        "timestamp": ""}
+    ]
+}
+```
+code=-1: token无效; code=-2: 消息不存在; code=-3: 内部错误
+
+#### Sample
+```json
+{
+    "code": 0,
+    "msg": "提示信息",
+    "data": [{
+        "title": "haha",
+        "msg_id": "sdkfshdklf",
+        "detail": "sdlkfjwlekrjlkwejrlksjdflkjs"
+        "timestamp": ""}
     ]
 }
 ```
