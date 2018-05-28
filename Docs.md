@@ -19,11 +19,12 @@
     "msg": "提示信息"
 }
 ```
+code=-2: 用户名已占用存在; code=-3: 内部错误
 
 #### Sample
 ```json
 {
-    "code": 0, // code=-2: 用户名已占用存在; code=-3: 内部错误
+    "code": 0,
     "msg": "succeeded"
 }
 ```
@@ -43,11 +44,13 @@
 #### Description
 ```json
 {
-    "code": 0, // code=-1: 密码不正确; code=-2: 用户不存在; code=-3: 内部错误
+    "code": 0, 
     "msg": "提示信息",
-    "token": "asdlkfwlkerjjkl" //之后所有的请求都要带着token作为证明
+    "token": "asdlkfwlkerjjkl"
 }
 ```
+code=-1: 密码不正确; code=-2: 用户不存在; code=-3: 内部错误
+之后所有的请求都要带着token作为证明
 
 #### Sample
 ```json
@@ -74,7 +77,7 @@
 #### Description
 ```json
 {
-    "code": 0, // code=-1: token无效; code=-3: 内部错误
+    "code": 0,
     "msg": "提示信息",
     "data": [
         {"name": "tree hole",
@@ -83,6 +86,7 @@
     ]
 }
 ```
+code=-1: token无效; code=-3: 内部错误
 
 #### Sample
 ```json
@@ -112,10 +116,11 @@
 #### Description
 ```json
 {
-    "code": 0, // code=-1: token无效; code=-3: 内部错误
+    "code": 0,
     "msg": "提示信息"
 }
 ```
+code=-1: token无效; code=-3: 内部错误
 
 #### Sample
 ```json
@@ -141,10 +146,11 @@
 #### Description
 ```json
 {
-    "code": 0, // code=-1: token无效; code=-3: 内部错误
+    "code": 0,
     "msg": "提示信息"
 }
 ```
+code=-1: token无效; code=-3: 内部错误
 
 #### Sample
 ```json
@@ -172,7 +178,7 @@
 #### Description
 ```json
 {
-    "code": 0, // code=-1: token无效; code=-3: 内部错误
+    "code": 0,
     "msg": "提示信息",
     "data": [{
         "brief": "haha",
@@ -181,6 +187,7 @@
     ]
 }
 ```
+code=-1: token无效; code=-3: 内部错误
 
 #### Sample
 ```json
@@ -194,4 +201,3 @@
     ]
 }
 ```
-
