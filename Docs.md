@@ -6,7 +6,7 @@
 
 #### Parameters
 | Parameter | Value | Description | DataType | Required |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | userid |  | 用户名 | string | true |
 | passwd | | 密码 | string | true |
 
@@ -34,7 +34,7 @@
 
 #### Parameters
 | Parameter | Value | Description | DataType | Required |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | userid |  | 用户名 | string | true |
 | passwd | | 密码 | string | true |
 
