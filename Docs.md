@@ -72,6 +72,8 @@ code=-1: 密码不正确; code=-2: 用户不存在; code=-3: 内部错误
 | Parameter | Value | Description | DataType | Required |
 |---|---|---|---|---|
 | token |  | 登录时获取的token | string | true |
+| msg_id|  | 从msg_id开始     |  string | true |
+| num   |  |  消息的条数。从msg_id开始，比msg_id更旧的num条   |  number | true|
 
 ### Response
 
