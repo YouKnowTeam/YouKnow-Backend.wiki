@@ -125,9 +125,10 @@ code=-1: token无效;  code=-3: 内部错误
     "code": 0,
     "msg": "提示信息",
     "data": [
-        {"name": "tree hole",
-         "source_id": "weriuwelriu", 
-         "description": ""}
+        {"SrcID": "tree hole",
+         "SrcDesc": "description", 
+         "URL": "http://aa"
+         "flag": 0 (or 1)}
     ]
 }
 ```
@@ -142,7 +143,7 @@ code=-1: token无效; code=-3: 内部错误
         {"SrcID": "tree hole",
          "SrcDesc": "description", 
          "URL": "http://aa"
-         "flag": 0(or 1)}
+         "flag": 0}
     ]
 }
 ```
