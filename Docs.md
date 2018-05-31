@@ -63,6 +63,49 @@ code=-1: 密码不正确; code=-2: 用户不存在; code=-3: 内部错误
 
 # 消息源相关
 
+## Get all subscribed messages
+
+### Request
+**Get** `/GetAllSubscribedMessages`
+
+#### Parameters
+| Parameter | Value | Description | DataType | Required |
+|---|---|---|---|---|
+| token |  | 登录时获取的token | string | true |
+
+### Response
+
+
+```json
+{
+    "code": 0,
+    "msg": "提示信息",
+    "data": [{
+        "brief": "haha",
+        "msg_id": "sdkfshdklf",
+        "source_id": "fasf",
+        "timestamp": ""}
+    ]
+}
+```
+code=-1: token无效;  code=-3: 内部错误
+
+#### Sample
+```json
+{
+    "code": 0,
+    "msg": "Succeeded.",
+    "data": [
+        {"name": "tree hole",
+         "source_id": "weriuwelriu",
+         "source_id": "Fdsafdsafs",
+         "description": "PKU Tree Hole"}
+    ]
+}
+```
+
+
+
 ## Get all message sources
 ### Request
 **GET** `/GetAllMessageSource`
