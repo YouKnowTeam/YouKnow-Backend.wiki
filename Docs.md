@@ -127,7 +127,7 @@ code=-1: token无效;  code=-3: 内部错误
     "data": [
         {"SrcID": "tree hole",
          "SrcDesc": "description", 
-         "URL": "http://aa"
+         "URL": "http://aa",
          "flag": 0 (or 1)}
     ]
 }
