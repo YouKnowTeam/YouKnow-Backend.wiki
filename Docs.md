@@ -139,9 +139,10 @@ code=-1: token无效; code=-3: 内部错误
     "code": 0,
     "msg": "Succeeded.",
     "data": [
-        {"name": "tree hole",
-         "source_id": "weriuwelriu", 
-         "description": "PKU Tree Hole"}
+        {"SrcID": "tree hole",
+         "SrcDesc": "description", 
+         "URL": "http://aa"
+         "flag": 0(or 1)}
     ]
 }
 ```
