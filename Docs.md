@@ -5,27 +5,27 @@
 **POST** `/SignUp`
 
 #### Parameters
-| Parameter | Value | Description | DataType | Required |
+| Parameter | Example | Description | DataType | Required |
 |---|---|---|---|---|
-| userid |  | 用户名 | string | true |
-| passwd | | 密码 | string | true |
+| userid | 'sampleUser'  | 用户名 | string | true |
+| passwd | 'samplePasswd111' | 密码 | string | true |
 
 
 ### Response
 #### Description
 ```json
 {
-    "code": 0,
+    "code": "状态代码",
     "msg": "提示信息"
 }
 ```
-code=-2: 用户名已占用存在; code=-3: 内部错误
+code=0: 成功; code=-2: 用户名已占用存在; code=-3: 内部错误
 
 #### Sample
 ```json
 {
     "code": 0,
-    "msg": "succeeded"
+    "msg": "Succeeded"
 }
 ```
 
@@ -34,30 +34,29 @@ code=-2: 用户名已占用存在; code=-3: 内部错误
 **POST** `/Login`
 
 #### Parameters
-| Parameter | Value | Description | DataType | Required |
+| Parameter | Example | Description | DataType | Required |
 |---|---|---|---|---|
-| userid |  | 用户名 | string | true |
-| passwd | | 密码 | string | true |
+| userid | 'sampleUser' | 用户名 | string | true |
+| passwd | | 'samplePasswd111' | string | true |
 
 
 ### Response
 #### Description
 ```json
 {
-    "code": 0, 
+    "code": "状态代码", 
     "msg": "提示信息",
-    "token": "asdlkfwlkerjjkl"
+    "token": "一个令牌，其中含有用户标识，以后用令牌向服务器请求数据即可"
 }
 ```
-code=-1: 密码不正确; code=-2: 用户不存在; code=-3: 内部错误
-之后所有的请求都要带着token作为证明
+code=0: 成功; code=-1: 密码不正确; code=-2: 用户不存在; code=-3: 内部错误
 
 #### Sample
 ```json
 {
     "code": 0,
-    "msg": "succeeded",
-    "token": "asdlkfwlkerjjkl"
+    "msg": "Succeeded",
+    "token": "asdlkfwlkerjjklfsgdagqe"
 }
 ```
 
@@ -69,39 +68,39 @@ code=-1: 密码不正确; code=-2: 用户不存在; code=-3: 内部错误
 **Get** `/GetAllSubscribedMessages`
 
 #### Parameters
-| Parameter | Value | Description | DataType | Required |
+| Parameter | Example | Description | DataType | Required |
 |---|---|---|---|---|
-| token |  | 登录时获取的token | string | true |
-| msg_id|  | 从msg_id开始     |  string | true |
-| num   |  |  消息的条数。从msg_id开始，比msg_id更旧的num条   |  number | true|
+| token | 'asdlkfwlkerjjklfsgdagqe' | 登录时获取的token | string | true |
+| msg_id| 50 | 从msg_id开始     |  string | true |
+| num   | 10 |  消息的条数。从msg_id开始（包括这一条），比msg_id更旧（id小于等于msg_id）的num条消息   |  number | true|
 
 ### Response
 
 
 ```json
 {
-    "code": 0,
+    "code": "状态代码",
     "msg": "提示信息",
     "data": [{
-        "brief": "haha",
-        "msg_id": "sdkfshdklf",
-        "source_id": "fasf",
-        "timestamp": ""}
+        "brief": "消息的简要信息。可以是文章标题、树洞中洞主发的内容等等",
+        "msg_id": "消息的ID，在数据库中是自增型int",
+        "source_id": "消息源的ID",
+        "timestamp": "时间戳，unix timestamp（从1970年1月1日（UTC/GMT的午夜）开始所经过的秒数）"}
     ]
 }
 ```
-code=-1: token无效;  code=-3: 内部错误
+code=0: 成功; code=-1: token无效; code=-3: 内部错误
 
 #### Sample
 ```json
 {
     "code": 0,
-    "msg": "Succeeded.",
-    "data": [
-        {"name": "tree hole",
-         "source_id": "weriuwelriu",
-         "source_id": "Fdsafdsafs",
-         "description": "PKU Tree Hole"}
+    "msg": "Succeeded",
+    "data": [{
+        "brief": "新主页，新域名，教务部网站换新家了",
+        "msg_id": "102",
+        "source_id": "pku dean",
+        "timestamp": "1527846425"}
     ]
 }
 ```
@@ -113,36 +112,37 @@ code=-1: token无效;  code=-3: 内部错误
 **GET** `/GetAllMessageSource`
 
 #### Parameters
-| Parameter | Value | Description | DataType | Required |
+| Parameter | Example | Description | DataType | Required |
 |---|---|---|---|---|
-| token |  | 登录时获取的token | string | true |
+| token | 'asdlkfwlkerjjklfsgdagqe' | 登录时获取的token | string | true |
 
 
 ### Response
 #### Description
 ```json
 {
-    "code": 0,
+    "code": "状态代码",
     "msg": "提示信息",
     "data": [
-        {"SrcID": "tree hole",
-         "SrcDesc": "description", 
-         "URL": "http://aa",
-         "flag": 0 (or 1)}
+        {"SrcID": "消息源ID",
+         "SrcDesc": "消息源描述", 
+         "URL": "消息源URL",
+         "flag": "标识用户是否订阅了该消息源"}
     ]
 }
 ```
-code=-1: token无效; code=-3: 内部错误
+code=0: 成功; code=-1: token无效; code=-3: 内部错误
+flag=0: 未订阅; flag=1: 已订阅
 
 #### Sample
 ```json
 {
     "code": 0,
-    "msg": "Succeeded.",
+    "msg": "Succeeded",
     "data": [
-        {"SrcID": "tree hole",
-         "SrcDesc": "description", 
-         "URL": "http://aa",
+        {"SrcID": "pku dean",
+         "SrcDesc": "The website of Office of Educational Administration at Peking University", 
+         "URL": "http://dean.pku.edu.cn",
          "flag": 0}
     ]
 }
