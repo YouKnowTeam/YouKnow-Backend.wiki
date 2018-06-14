@@ -62,50 +62,6 @@ code=0: 成功; code=-1: 密码不正确; code=-2: 用户不存在; code=-3: 内
 
 # 消息源相关
 
-## Get all subscribed messages
-
-### Request
-**Get** `/GetAllSubscribedMessages`
-
-#### Parameters
-| Parameter | Example | Description | DataType | Required |
-|---|---|---|---|---|
-| token | 'asdlkfwlkerjjklfsgdagqe' | 登录时获取的token | string | true |
-| msg_id| 50 | 从msg_id开始     |  string | true |
-| num   | 10 |  消息的条数。从msg_id开始（包括这一条），比msg_id更旧（id小于等于msg_id）的num条消息   |  number | true|
-
-### Response
-
-
-```json
-{
-    "code": "状态代码",
-    "msg": "提示信息",
-    "data": [{
-        "brief": "消息的简要信息。可以是文章标题、树洞中洞主发的内容等等",
-        "msg_id": "消息的ID，在数据库中是自增型int",
-        "source_id": "消息源的ID",
-        "timestamp": "时间戳，unix timestamp（从1970年1月1日（UTC/GMT的午夜）开始所经过的秒数）"}
-    ]
-}
-```
-code=0: 成功; code=-1: token无效; code=-3: 内部错误
-
-#### Sample
-```json
-{
-    "code": 0,
-    "msg": "Succeeded",
-    "data": [{
-        "brief": "新主页，新域名，教务部网站换新家了",
-        "msg_id": "102",
-        "source_id": "pku dean",
-        "timestamp": "1527846425"}
-    ]
-}
-```
-
-
 
 ## Get all message sources
 ### Request
@@ -208,6 +164,49 @@ code=-1: token无效; code=-3: 内部错误
 ```
 
 # 消息相关
+## Get all subscribed messages
+
+### Request
+**Get** `/GetAllSubscribedMessages`
+
+#### Parameters
+| Parameter | Example | Description | DataType | Required |
+|---|---|---|---|---|
+| token | 'asdlkfwlkerjjklfsgdagqe' | 登录时获取的token | string | true |
+| msg_id| 50 | 从msg_id开始     |  string | true |
+| num   | 10 |  消息的条数。从msg_id开始（包括这一条），比msg_id更旧（id小于等于msg_id）的num条消息   |  number | true|
+
+### Response
+
+
+```json
+{
+    "code": "状态代码",
+    "msg": "提示信息",
+    "data": [{
+        "brief": "消息的简要信息。可以是文章标题、树洞中洞主发的内容等等",
+        "msg_id": "消息的ID，在数据库中是自增型int",
+        "source_id": "消息源的ID",
+        "timestamp": "时间戳，unix timestamp（从1970年1月1日（UTC/GMT的午夜）开始所经过的秒数）"}
+    ]
+}
+```
+code=0: 成功; code=-1: token无效; code=-3: 内部错误
+
+#### Sample
+```json
+{
+    "code": 0,
+    "msg": "Succeeded",
+    "data": [{
+        "brief": "新主页，新域名，教务部网站换新家了",
+        "msg_id": "102",
+        "source_id": "pku dean",
+        "timestamp": "1527846425"}
+    ]
+}
+```
+
 ## get message detail
 ### Request
 **GET** `/GetMessageDetail`
