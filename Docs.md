@@ -173,7 +173,7 @@ code=-1: token无效; code=-3: 内部错误
 | Parameter | Example | Description | DataType | Required |
 |---|---|---|---|---|
 | token | 'asdlkfwlkerjjklfsgdagqe' | 登录时获取的token | string | true |
-| msg_id| 50 | 从msg_id开始     |  string | true |
+| msg_id| 50 | 从msg_id开始，若-1则获取最新的     |  string | true |
 | num   | 10 |  消息的条数。从msg_id开始（不包括这一条），比msg_id更旧（id小于msg_id）的num条消息   |  number | true|
 
 ### Response
@@ -184,10 +184,10 @@ code=-1: token无效; code=-3: 内部错误
     "code": "状态代码",
     "msg": "提示信息",
     "data": [{
-        "brief": "消息的简要信息。可以是文章标题、树洞中洞主发的内容等等",
-        "msg_id": "消息的ID，在数据库中是自增型int",
-        "source_id": "消息源的ID",
-        "timestamp": "时间戳，unix timestamp（从1970年1月1日（UTC/GMT的午夜）开始所经过的秒数）"}
+        "Brief": "消息的简要信息。可以是文章标题、树洞中洞主发的内容等等",
+        "MsgID": "消息的ID，在数据库中是自增型int",
+        "SrcID": "消息源的ID",
+        "Timestamp": "时间戳，unix timestamp（从1970年1月1日（UTC/GMT的午夜）开始所经过的秒数）"}
     ]
 }
 ```
