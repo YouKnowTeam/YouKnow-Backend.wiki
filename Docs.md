@@ -208,48 +208,6 @@ code=-1: token无效; code=-3: 内部错误
 ```
 
 # 消息相关
-## get message list from message source
-### Request
-**GET** `/GetMessageList`
-
-#### Parameters
-| Parameter | Value | Description | DataType | Required |
-|---|---|---|---|---|
-| token |  | 登录时获取的token | string | true |
-| source_id |  | 消息源的ID | string | true |
-| latest_id |  | 本地已获得的时间最远的message的id | string | true |
-| num |  | 请求的条数 | number | true |
-
-
-### Response
-#### Description
-```json
-{
-    "code": 0,
-    "msg": "提示信息",
-    "data": [{
-        "brief": "haha",
-        "msg_id": "sdkfshdklf",
-        "timestamp": ""}
-    ]
-}
-```
-code=-1: token无效; code=-2: 消息源不存在; code=-3: 内部错误
-
-#### Sample
-```json
-{
-    "code": 0,
-    "msg": "Succeeded.",
-    "data": [{
-        "brief": "hahahahaa",
-        "msg_id": "elkwlker",
-        "timestamp": "1516023449"}
-    ]
-}
-```
-
-
 ## get message detail
 ### Request
 **GET** `/GetMessageDetail`
@@ -290,7 +248,8 @@ code=-1: token无效; code=-2: 消息不存在; code=-3: 内部错误
     ]
 }
 ```
-
+# 消息推送
+## 推送（一次extras只有一个消息）
 ### Response
 #### Description
 ```android
@@ -298,13 +257,12 @@ code=-1: token无效; code=-2: 消息不存在; code=-3: 内部错误
     "alert":"简要描述（brief）",
     "title": "ScrID(消息源标题）",
     "builder_id": "1",
-    "extras（消息）": [{
+    "extras（消息）": {
         "MsgID": "消息号",
         "SrcID": "消息源",
         "Brief": "消息简要描述",
         "Detail": "消息具体信息"，
         "Timestamp": ""}
-    ]
+    
 }
 ```
-code=-1: token无效; code=-2: 消息不存在; code=-3: 内部错误
