@@ -270,7 +270,7 @@ code=-1: token无效; code=-2: 消息源不存在; code=-3: 内部错误
     "data": [{
         "title": "haha",
         "msg_id": "sdkfshdklf",
-        "detail": "sdlkfjwlekrjlkwejrlksjdflkjs"
+        "detail": "sdlkfjwlekrjlkwejrlksjdflkjs",
         "timestamp": ""}
     ]
 }
@@ -285,8 +285,26 @@ code=-1: token无效; code=-2: 消息不存在; code=-3: 内部错误
     "data": [{
         "title": "haha",
         "msg_id": "sdkfshdklf",
-        "detail": "sdlkfjwlekrjlkwejrlksjdflkjs"
+        "detail": "sdlkfjwlekrjlkwejrlksjdflkjs",
         "timestamp": ""}
     ]
 }
 ```
+
+### Response
+#### Description
+```android
+{
+    "alert":"简要描述（brief）",
+    "title": "ScrID(消息源标题）",
+    "builder_id": "1",
+    "extras（消息）": [{
+        "MsgID": "消息号",
+        "SrcID": "消息源",
+        "Brief": "消息简要描述",
+        "Detail": "消息具体信息"，
+        "Timestamp": ""}
+    ]
+}
+```
+code=-1: token无效; code=-2: 消息不存在; code=-3: 内部错误
