@@ -174,7 +174,7 @@ code=-1: token无效; code=-3: 内部错误
 |---|---|---|---|---|
 | token | 'asdlkfwlkerjjklfsgdagqe' | 登录时获取的token | string | true |
 | msg_id| 50 | 从msg_id开始     |  string | true |
-| num   | 10 |  消息的条数。从msg_id开始（包括这一条），比msg_id更旧（id小于等于msg_id）的num条消息   |  number | true|
+| num   | 10 |  消息的条数。从msg_id开始（不包括这一条），比msg_id更旧（id小于msg_id）的num条消息   |  number | true|
 
 ### Response
 
