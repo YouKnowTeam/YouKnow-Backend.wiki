@@ -225,10 +225,10 @@ code=0: 成功; code=-1: token无效; code=-3: 内部错误
     "code": 0,
     "msg": "提示信息",
     "data": [{
-        "title": "haha",
-        "msg_id": 10,
-        "detail": "sdlkfjwlekrjlkwejrlksjdflkjs",
-        "timestamp": ""}
+        "Detail": "消息内容",
+        "MsgID": 消息的编号,
+        "SrcID": "消息源",
+        "timestamp": "时间戳"}
     ]
 }
 ```
@@ -240,10 +240,10 @@ code=-1: token无效; code=-2: 消息不存在; code=-3: 内部错误
     "code": 0,
     "msg": "提示信息",
     "data": [{
-        "title": "haha",
-        "msg_id": 10,
-        "detail": "sdlkfjwlekrjlkwejrlksjdflkjs",
-        "timestamp": ""}
+        "Detail": "haha",
+        "MsgID": 10,
+        "SrcID": "PKU dean",
+        "timestamp": "2018-06-14T18:25:30.000Z"}
     ]
 }
 ```
