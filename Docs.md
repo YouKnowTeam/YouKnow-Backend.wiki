@@ -185,7 +185,7 @@ code=-1: token无效; code=-3: 内部错误
     "msg": "提示信息",
     "data": [{
         "Brief": "消息的简要信息。可以是文章标题、树洞中洞主发的内容等等",
-        "MsgID": "消息的ID，在数据库中是自增型int",
+        "MsgID": 消息的ID，在数据库中是自增型int,
         "SrcID": "消息源的ID",
         "Timestamp": "时间戳，unix timestamp（从1970年1月1日（UTC/GMT的午夜）开始所经过的秒数）"}
     ]
@@ -200,7 +200,7 @@ code=0: 成功; code=-1: token无效; code=-3: 内部错误
     "msg": "Succeeded",
     "data": [{
         "brief": "新主页，新域名，教务部网站换新家了",
-        "msg_id": "102",
+        "msg_id": 102,
         "source_id": "pku dean",
         "timestamp": "1527846425"}
     ]
@@ -226,7 +226,7 @@ code=0: 成功; code=-1: token无效; code=-3: 内部错误
     "msg": "提示信息",
     "data": [{
         "title": "haha",
-        "msg_id": "sdkfshdklf",
+        "msg_id": 10,
         "detail": "sdlkfjwlekrjlkwejrlksjdflkjs",
         "timestamp": ""}
     ]
@@ -241,7 +241,7 @@ code=-1: token无效; code=-2: 消息不存在; code=-3: 内部错误
     "msg": "提示信息",
     "data": [{
         "title": "haha",
-        "msg_id": "sdkfshdklf",
+        "msg_id": 10,
         "detail": "sdlkfjwlekrjlkwejrlksjdflkjs",
         "timestamp": ""}
     ]
